@@ -1,13 +1,13 @@
 plugins {
     id 'maven-publish'
-    id 'fabric-loom' version '1.9.2'
-    id 'babric-loom-extension' version '1.9.4'
+    id 'fabric-loom' version '1.15.5'
+    id 'babric-loom-extension' version '1.15.3'
 }
 
-sourceCompatibility = JavaVersion.VERSION_17
-targetCompatibility = JavaVersion.VERSION_17
+java.sourceCompatibility = JavaVersion.VERSION_17
+java.targetCompatibility = JavaVersion.VERSION_17
 
-archivesBaseName = project.archives_base_name
+base.archivesName = project.archives_base_name
 version = project.mod_version
 group = project.maven_group
 
@@ -78,7 +78,7 @@ dependencies {
 //        transitive false
 //    }
 
-    modImplementation("com.github.matthewperiut:retrocommands:${project.retrocommands_version}") {
+    modImplementation("maven.modrinth:retrocommands:${project.retrocommands_version}") {
         transitive false
     }
 
@@ -112,7 +112,7 @@ java {
 
 jar {
     from("LICENSE") {
-        rename { "${it}_${project.archivesBaseName}" }
+        rename { "${it}_${base.archivesName.get()}" }
     }
 }
 
